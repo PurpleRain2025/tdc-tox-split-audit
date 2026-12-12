@@ -1,0 +1,104 @@
+{
+  "_what_this_is": "Measured overlap between Therapeutics Data Commons' own published train/valid and test splits, on RDKit canonical SMILES. TWO MEASURES: identity leakage (the same molecule on both sides) and scaffold overlap (a test molecule sharing a Bemis-Murcko scaffold with a training molecule). Counts and hashes only; no structures, labels or dataset rows.",
+  "_method": "Each SMILES is canonicalized with RDKit (Chem.MolToSmiles of Chem.MolFromSmiles), then de-duplicated per split, then the test set is intersected with the union of train and valid.",
+  "_tdc_version": "PyTDC 1.1.15, retrieved 2026-09-15",
+  "_rdkit_version": "2025.09.3",
+  "results": {
+    "hERG": {
+      "rows_by_split": {
+        "train": 458,
+        "test": 131,
+        "valid": 66
+      },
+      "distinct_molecules_by_split": {
+        "test": 131,
+        "train": 453,
+        "valid": 66
+      },
+      "n_distinct_test": 131,
+      "n_distinct_train_valid": 519,
+      "n_leaked": 2,
+      "leak_rate_of_test": 0.015267,
+      "unparseable_smiles": 0,
+      "scaffold": {
+        "n_test_scaffold_shared": 68,
+        "share_of_test_scaffold_shared": 0.519084,
+        "ratio_to_identity_leak": 34.0,
+        "n_acyclic_in_test": 3,
+        "n_acyclic_counted_as_shared": 0,
+        "after_removing_identity_duplicates": {
+          "n_test": 129,
+          "n_scaffold_shared": 66,
+          "share_of_test_scaffold_shared": 0.511628,
+          "change_in_share_pp": -0.75
+        },
+        "hashes": "splits/herg_scaffold_shared.sha256.txt"
+      }
+    },
+    "AMES": {
+      "rows_by_split": {
+        "test": 1456,
+        "train": 5094,
+        "valid": 728
+      },
+      "distinct_molecules_by_split": {
+        "test": 1454,
+        "train": 5084,
+        "valid": 726
+      },
+      "n_distinct_test": 1454,
+      "n_distinct_train_valid": 5810,
+      "n_leaked": 9,
+      "leak_rate_of_test": 0.00619,
+      "unparseable_smiles": 0,
+      "scaffold": {
+        "n_test_scaffold_shared": 993,
+        "share_of_test_scaffold_shared": 0.682944,
+        "ratio_to_identity_leak": 110.33,
+        "n_acyclic_in_test": 262,
+        "n_acyclic_counted_as_shared": 3,
+        "after_removing_identity_duplicates": {
+          "n_test": 1445,
+          "n_scaffold_shared": 984,
+          "share_of_test_scaffold_shared": 0.680969,
+          "change_in_share_pp": -0.2
+        },
+        "hashes": "splits/ames_scaffold_shared.sha256.txt"
+      }
+    },
+    "DILI": {
+      "rows_by_split": {
+        "test": 95,
+        "train": 332,
+        "valid": 48
+      },
+      "distinct_molecules_by_split": {
+        "test": 95,
+        "train": 332,
+        "valid": 48
+      },
+      "n_distinct_test": 95,
+      "n_distinct_train_valid": 380,
+      "n_leaked": 0,
+      "leak_rate_of_test": 0.0,
+      "unparseable_smiles": 0,
+      "scaffold": {
+        "n_test_scaffold_shared": 29,
+        "share_of_test_scaffold_shared": 0.305263,
+        "ratio_to_identity_leak": null,
+        "n_acyclic_in_test": 14,
+        "n_acyclic_counted_as_shared": 0,
+        "after_removing_identity_duplicates": {
+          "n_test": 95,
+          "n_scaffold_shared": 29,
+          "share_of_test_scaffold_shared": 0.305263,
+          "change_in_share_pp": 0.0
+        },
+        "hashes": "splits/dili_scaffold_shared.sha256.txt"
+      }
+    }
+  },
+  "_method_scaffold": "Bemis-Murcko scaffold via rdkit.Chem.Scaffolds.MurckoScaffold.MurckoScaffoldSmiles, includeChirality=False, on the canonical SMILES. Each ACYCLIC molecule is its own group, keyed by itself: RDKit returns the empty scaffold for every acyclic molecule, and treating that as shared would mark every acyclic test molecule as scaffold-shared for having no ring system. That error more than doubled the count in an earlier version of this measure elsewhere.",
+  "_the_second_defence_does_not_exist": "This package MEASURES scaffold overlap and does not remove it. Deduplication is not a partial fix: removing every identity duplicate moves the scaffold-shared share by less than one percentage point, because a duplicate necessarily shares its own scaffold and so was already counted. Enforcing scaffold disjointness would mean rebuilding the splits, which would break comparability with every number published on TDC's. See README and leakage_report.md section 3.",
+  "_scaffold_overlap_is_an_exposure_not_an_effect": "No claim is made that any published score is inflated. Turning this exposure into an effect requires a particular model's predictions on a particular endpoint."
+}

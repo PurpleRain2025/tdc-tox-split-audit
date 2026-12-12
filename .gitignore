@@ -1,0 +1,23 @@
+# A LIVE audit run leaves artifacts in this directory, and none of them belong
+# in the release. `python audit_tdc_splits.py` calls PyTDC, which downloads into
+# ./data/ -- those are TDC's dataset rows, which this package is NOT entitled to
+# redistribute (see README, "What is in here, and what is not"). Shipping them
+# would turn a hashes-only package into a redistribution.
+#
+# This file exists because it happened: a 2026-12-11 live run left data/herg.tab
+# and a stale __pycache__ in the package. That particular file was only PyTDC's
+# HTML error page, so nothing licensed escaped -- but the next successful run
+# would have written the real rows to the same path.
+data/
+*.csv
+*.tab
+*.csv.gz
+
+# Build artifacts.
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# The hash files in splits/ ARE part of the release and are deliberately not
+# ignored: they carry no structures, only SHA-256 digests.

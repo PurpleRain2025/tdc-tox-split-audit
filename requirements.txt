@@ -1,0 +1,11 @@
+# Pinned for the standalone audit script. Deliberately minimal: this package
+# must not inherit the pinned TF/DeepChem stack of the project it came from.
+#
+# PyTDC's declared dependencies are heavy and conflict with some scientific
+# stacks. For a live audit install it on its own:
+#     pip install PyTDC
+# For --verify-only, which needs no network and no TDC download, rdkit alone is
+# enough -- and in fact nothing beyond the standard library is needed, since
+# --verify-only only reads the shipped hash files.
+rdkit>=2023.3.1
+PyTDC>=1.1.0

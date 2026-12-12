@@ -1,0 +1,3 @@
+# TDC DILI: molecules present in BOTH the published 'test' split
+# and 'train'/'valid'. 0 of 95 distinct test
+# molecules. SHA-256 of RDKit canonical SMILES, sorted.

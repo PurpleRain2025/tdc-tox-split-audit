@@ -1,0 +1,26 @@
+# SHA-256 of every file in splits/, one per line, `digest  name`.
+# Regenerate with:  python audit_tdc_splits.py --write-manifest
+#
+# WHAT THIS DOES AND DOES NOT PROTECT AGAINST. It detects ACCIDENTAL
+# corruption -- a truncated copy, a mangled line ending, a partial
+# download, an editor that rewrote a file. It does NOT protect against
+# deliberate tampering: anyone who can edit a hash file can edit this
+# manifest too. For that you need a signed history of this
+# repository -- an authenticated source OUTSIDE the directory
+# being checked. A checksum shipped alongside its data answers
+# 'did this arrive intact', never 'is this what the authors wrote'.
+4d4732a9abec4311351c176749eeb3332ff5dab5362b8994b5fa44a5f4f3d13f  ames_leaked.sha256.txt
+bef94da85e91ddb5da9a664a1d85588f5761482d7ea441fdfb55c285a2375beb  ames_scaffold_shared.sha256.txt
+7cab934de16b88716ce9b676710d0b7b2b8e6dc5a8ee22b0d4688b83e532d7d6  ames_test.sha256.txt
+54b8087ba8b55ac12740a8a05a4a35bbf3ffc8b68d338a2df5b8a49146f2f25b  ames_train.sha256.txt
+2063c081a7261e0ff8280e94ad9fcc40445074e17cf9796305c690190b0fec01  ames_valid.sha256.txt
+55ca26c3ba8b73c44e6fc5710148206651659d1b8e6a529e298fa5af9029b1e3  dili_leaked.sha256.txt
+012d41d4ba6c9292b944f0edaa4a647945bc7270604cec09ce8db6cf858d4c92  dili_scaffold_shared.sha256.txt
+49c43ff13a0ed83fc4a9b4d2e8c8f14258c540a2bfd31e67f3dbd8fa3372c3c4  dili_test.sha256.txt
+e6cc97da70a8039e1722b66e125a452c2ee2c7f37dc6a445f1733e6c76688569  dili_train.sha256.txt
+6f8003b20dd5dda40a41aed0f03d99149dc9c717434520a750403eb147a86eaf  dili_valid.sha256.txt
+685d61e693641264a3bbee7579fe1f8c582e5906a6ee88005aeea94fbf94ed79  herg_leaked.sha256.txt
+995a8ceb023c03dd35ceb2eb0ba748a4d09b3abea03054f1090a3c5cc8a522ba  herg_scaffold_shared.sha256.txt
+0b20e6035609a4f8726ddd078548593ee5c0644c7acb8905195238b4f544c360  herg_test.sha256.txt
+b7d3917221ea01140c58208975cff0d6643abbc917c658bc576acb8805fc4b43  herg_train.sha256.txt
+8758fb2b4968fbdf344f3cf5c38caf45ad4affbb57c8a4cf6c8034bfcf564ca1  herg_valid.sha256.txt

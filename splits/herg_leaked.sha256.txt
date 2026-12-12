@@ -1,0 +1,5 @@
+# TDC hERG: molecules present in BOTH the published 'test' split
+# and 'train'/'valid'. 2 of 131 distinct test
+# molecules. SHA-256 of RDKit canonical SMILES, sorted.
+74e70c5f521e8fd18cc16bbca8d42f25ef4fee7033a81f9e1b303511a14169c6
+85e964ab2ba0ef9398d2e3e2c27e981e14e25fdfb02067ad39a4ae247144bce1

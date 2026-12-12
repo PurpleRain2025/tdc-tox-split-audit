@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+title: "tdc-tox-split-audit: an audit of train-test leakage in Therapeutics Data Commons' published hERG/AMES/DILI splits"
+message: "If you use this audit or its hash lists, please cite it, and please also cite Therapeutics Data Commons, whose datasets this measures."
+type: software
+license: MIT
+abstract: >-
+  A standalone audit of train-test overlap inside the train/valid/test splits
+  published by Therapeutics Data Commons for three toxicity datasets, measured
+  on RDKit canonical SMILES. Finds 2 of 131 distinct hERG test molecules and 9
+  of 1,454 AMES test molecules also present in train or valid, and none for
+  DILI; the effect on a reported F1 is about 0.2-0.3% relative. Distributes
+  SHA-256 digests of canonical SMILES rather than structures, so no dataset
+  records are redistributed. Also documents a substantially larger
+  cross-source contamination problem that per-dataset deduplication cannot
+  detect, which affects any model trained on several overlapping chemical
+  sources.
+keywords:
+  - cheminformatics
+  - data leakage
+  - train-test contamination
+  - molecular property prediction
+  - benchmark auditing
+  - therapeutics data commons
+  - toxicity prediction
+authors:
+  - name: "the tdc-tox-split-audit authors"
+references:
+  - type: conference-paper
+    title: "Therapeutics Data Commons: Machine Learning Datasets and Tasks for Drug Discovery and Development"
+    authors:
+      - family-names: Huang
+        given-names: Kexin
+      - family-names: Fu
+        given-names: Tianfan
+      - family-names: Gao
+        given-names: Wenhao
+      - family-names: Zhao
+        given-names: Yue
+      - family-names: Roohani
+        given-names: Yusuf
+      - family-names: Leskovec
+        given-names: Jure
+      - family-names: Coley
+        given-names: Connor W.
+      - family-names: Xiao
+        given-names: Cao
+      - family-names: Sun
+        given-names: Jimeng
+      - family-names: Zitnik
+        given-names: Marinka
+    collection-title: "Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks"
+    year: 2021
+  - type: article
+    title: "RDKit: Open-source cheminformatics"
+    notes: "Used for SMILES canonicalization; version 2025.09.3 in this audit."

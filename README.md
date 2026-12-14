@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25189633.svg)](https://doi.org/10.5281/zenodo.25189633)
+
 # tdc-tox-split-audit
 
 A small, standalone audit of **two kinds of train–test overlap inside
